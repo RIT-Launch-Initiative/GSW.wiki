@@ -11,8 +11,9 @@ import "github.com/AarC10/GSW-V2/proc"
 - [func DatabaseWriter\(handler db.Handler, packet tlm.TelemetryPacket, channel chan \[\]byte\)](<#DatabaseWriter>)
 - [func GetPacketSize\(packet tlm.TelemetryPacket\) int](<#GetPacketSize>)
 - [func ResetConfig\(\)](<#ResetConfig>)
-- [func TelemetryPacketReader\(packet tlm.TelemetryPacket, outChannel chan \[\]byte\)](<#TelemetryPacketReader>)
-- [func TelemetryPacketWriter\(packet tlm.TelemetryPacket, outChannel chan \[\]byte\)](<#TelemetryPacketWriter>)
+- [func TelemetryPacketReader\(packet tlm.TelemetryPacket, outChannel chan \[\]byte, shmDir string\)](<#TelemetryPacketReader>)
+- [func TelemetryPacketWriter\(packet tlm.TelemetryPacket, outChannel chan \[\]byte, shmDir string\)](<#TelemetryPacketWriter>)
+- [func UpdateMeasurementGroup\(packet tlm.TelemetryPacket, measurements db.MeasurementGroup, data \[\]byte\)](<#UpdateMeasurementGroup>)
 - [type Configuration](<#Configuration>)
   - [func ParseConfig\(filename string\) \(\*Configuration, error\)](<#ParseConfig>)
   - [func ParseConfigBytes\(data \[\]byte\) \(\*Configuration, error\)](<#ParseConfigBytes>)
@@ -28,7 +29,7 @@ func DatabaseWriter(handler db.Handler, packet tlm.TelemetryPacket, channel chan
 DatabaseWriter writes telemetry data to the database It reads data from the channel and writes it to the database
 
 <a name="GetPacketSize"></a>
-## func [GetPacketSize](<https://github.com/RIT-Launch-Initiative/GSW/blob/main/proc/vcm.go#L69>)
+## func [GetPacketSize](<https://github.com/RIT-Launch-Initiative/GSW/blob/main/proc/vcm.go#L72>)
 
 ```go
 func GetPacketSize(packet tlm.TelemetryPacket) int
@@ -49,7 +50,7 @@ ResetConfig resets the global configuration
 ## func [TelemetryPacketReader](<https://github.com/RIT-Launch-Initiative/GSW/blob/main/proc/decom.go#L86>)
 
 ```go
-func TelemetryPacketReader(packet tlm.TelemetryPacket, outChannel chan []byte)
+func TelemetryPacketReader(packet tlm.TelemetryPacket, outChannel chan []byte, shmDir string)
 ```
 
 TelemetryPacketReader is a goroutine that reads telemetry data from shared memory and sends it to an output channel
@@ -58,10 +59,19 @@ TelemetryPacketReader is a goroutine that reads telemetry data from shared memor
 ## func [TelemetryPacketWriter](<https://github.com/RIT-Launch-Initiative/GSW/blob/main/proc/decom.go#L24>)
 
 ```go
-func TelemetryPacketWriter(packet tlm.TelemetryPacket, outChannel chan []byte)
+func TelemetryPacketWriter(packet tlm.TelemetryPacket, outChannel chan []byte, shmDir string)
 ```
 
 TelemetryPacketWriter is a goroutine that listens for telemetry data on a UDP port and writes it to shared memory
+
+<a name="UpdateMeasurementGroup"></a>
+## func [UpdateMeasurementGroup](<https://github.com/RIT-Launch-Initiative/GSW/blob/main/proc/db_write.go#L40>)
+
+```go
+func UpdateMeasurementGroup(packet tlm.TelemetryPacket, measurements db.MeasurementGroup, data []byte)
+```
+
+UpdateMeasurementGroup updates the values of the measurements in the MeasurementGroup
 
 <a name="Configuration"></a>
 ## type [Configuration](<https://github.com/RIT-Launch-Initiative/GSW/blob/main/proc/vcm.go#L11-L15>)

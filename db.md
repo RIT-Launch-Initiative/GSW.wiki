@@ -8,6 +8,7 @@ import "github.com/AarC10/GSW-V2/lib/db"
 
 ## Index
 
+- [func CreateQuery\(measurements MeasurementGroup\) string](<#CreateQuery>)
 - [type Handler](<#Handler>)
 - [type InfluxDBV1Handler](<#InfluxDBV1Handler>)
   - [func \(h \*InfluxDBV1Handler\) Close\(\) error](<#InfluxDBV1Handler.Close>)
@@ -17,6 +18,15 @@ import "github.com/AarC10/GSW-V2/lib/db"
 - [type Measurement](<#Measurement>)
 - [type MeasurementGroup](<#MeasurementGroup>)
 
+
+<a name="CreateQuery"></a>
+## func [CreateQuery](<https://github.com/RIT-Launch-Initiative/GSW/blob/main/lib/db/influx_v1.go#L45>)
+
+```go
+func CreateQuery(measurements MeasurementGroup) string
+```
+
+CreateQuery generates InfluxDB query for measurement group
 
 <a name="Handler"></a>
 ## type [Handler](<https://github.com/RIT-Launch-Initiative/GSW/blob/main/lib/db/db.go#L4-L13>)
@@ -48,7 +58,7 @@ type InfluxDBV1Handler struct {
 ```
 
 <a name="InfluxDBV1Handler.Close"></a>
-### func \(\*InfluxDBV1Handler\) [Close](<https://github.com/RIT-Launch-Initiative/GSW/blob/main/lib/db/influx_v1.go#L79>)
+### func \(\*InfluxDBV1Handler\) [Close](<https://github.com/RIT-Launch-Initiative/GSW/blob/main/lib/db/influx_v1.go#L85>)
 
 ```go
 func (h *InfluxDBV1Handler) Close() error
@@ -57,13 +67,13 @@ func (h *InfluxDBV1Handler) Close() error
 Close closes the InfluxDB UDP client when done
 
 <a name="InfluxDBV1Handler.CreateQuery"></a>
-### func \(\*InfluxDBV1Handler\) [CreateQuery](<https://github.com/RIT-Launch-Initiative/GSW/blob/main/lib/db/influx_v1.go#L39>)
+### func \(\*InfluxDBV1Handler\) [CreateQuery](<https://github.com/RIT-Launch-Initiative/GSW/blob/main/lib/db/influx_v1.go#L40>)
 
 ```go
 func (h *InfluxDBV1Handler) CreateQuery(measurements MeasurementGroup) string
 ```
 
-CreateQuery Generates InfluxDB query for measurement group
+CreateQuery generates InfluxDB query for measurement group
 
 <a name="InfluxDBV1Handler.Initialize"></a>
 ### func \(\*InfluxDBV1Handler\) [Initialize](<https://github.com/RIT-Launch-Initiative/GSW/blob/main/lib/db/influx_v1.go#L18>)
@@ -75,7 +85,7 @@ func (h *InfluxDBV1Handler) Initialize(host string, port int) error
 Initialize sets up the InfluxDB UDP connection
 
 <a name="InfluxDBV1Handler.Insert"></a>
-### func \(\*InfluxDBV1Handler\) [Insert](<https://github.com/RIT-Launch-Initiative/GSW/blob/main/lib/db/influx_v1.go#L62>)
+### func \(\*InfluxDBV1Handler\) [Insert](<https://github.com/RIT-Launch-Initiative/GSW/blob/main/lib/db/influx_v1.go#L68>)
 
 ```go
 func (h *InfluxDBV1Handler) Insert(measurements MeasurementGroup) error

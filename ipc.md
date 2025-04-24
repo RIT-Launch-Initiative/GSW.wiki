@@ -10,8 +10,8 @@ import "github.com/AarC10/GSW-V2/lib/ipc"
 
 - [type Reader](<#Reader>)
 - [type ShmHandler](<#ShmHandler>)
-  - [func CreateShmHandler\(identifier string, size int, isWriter bool\) \(\*ShmHandler, error\)](<#CreateShmHandler>)
-  - [func CreateShmReader\(identifier string\) \(\*ShmHandler, error\)](<#CreateShmReader>)
+  - [func CreateShmHandler\(identifier string, size int, isWriter bool, shmDir string\) \(\*ShmHandler, error\)](<#CreateShmHandler>)
+  - [func CreateShmReader\(identifier string, shmDir string\) \(\*ShmHandler, error\)](<#CreateShmReader>)
   - [func \(handler \*ShmHandler\) Cleanup\(\)](<#ShmHandler.Cleanup>)
   - [func \(handler \*ShmHandler\) LastUpdate\(\) time.Time](<#ShmHandler.LastUpdate>)
   - [func \(handler \*ShmHandler\) Read\(\) \(\[\]byte, error\)](<#ShmHandler.Read>)
@@ -44,25 +44,25 @@ type ShmHandler struct {
 ```
 
 <a name="CreateShmHandler"></a>
-### func [CreateShmHandler](<https://github.com/RIT-Launch-Initiative/GSW/blob/main/lib/ipc/shm.go#L32>)
+### func [CreateShmHandler](<https://github.com/RIT-Launch-Initiative/GSW/blob/main/lib/ipc/shm.go#L30>)
 
 ```go
-func CreateShmHandler(identifier string, size int, isWriter bool) (*ShmHandler, error)
+func CreateShmHandler(identifier string, size int, isWriter bool, shmDir string) (*ShmHandler, error)
 ```
 
 CreateShmHandler creates a shared memory handler for inter\-process communication
 
 <a name="CreateShmReader"></a>
-### func [CreateShmReader](<https://github.com/RIT-Launch-Initiative/GSW/blob/main/lib/ipc/shm.go#L80>)
+### func [CreateShmReader](<https://github.com/RIT-Launch-Initiative/GSW/blob/main/lib/ipc/shm.go#L78>)
 
 ```go
-func CreateShmReader(identifier string) (*ShmHandler, error)
+func CreateShmReader(identifier string, shmDir string) (*ShmHandler, error)
 ```
 
 CreateShmReader creates a shared memory reader for inter\-process communication
 
 <a name="ShmHandler.Cleanup"></a>
-### func \(\*ShmHandler\) [Cleanup](<https://github.com/RIT-Launch-Initiative/GSW/blob/main/lib/ipc/shm.go#L91>)
+### func \(\*ShmHandler\) [Cleanup](<https://github.com/RIT-Launch-Initiative/GSW/blob/main/lib/ipc/shm.go#L89>)
 
 ```go
 func (handler *ShmHandler) Cleanup()
@@ -71,7 +71,7 @@ func (handler *ShmHandler) Cleanup()
 Cleanup cleans up the shared memory handler and removes the shared memory file
 
 <a name="ShmHandler.LastUpdate"></a>
-### func \(\*ShmHandler\) [LastUpdate](<https://github.com/RIT-Launch-Initiative/GSW/blob/main/lib/ipc/shm.go#L148>)
+### func \(\*ShmHandler\) [LastUpdate](<https://github.com/RIT-Launch-Initiative/GSW/blob/main/lib/ipc/shm.go#L146>)
 
 ```go
 func (handler *ShmHandler) LastUpdate() time.Time
@@ -80,7 +80,7 @@ func (handler *ShmHandler) LastUpdate() time.Time
 LastUpdate returns the last update time of the shared memory
 
 <a name="ShmHandler.Read"></a>
-### func \(\*ShmHandler\) [Read](<https://github.com/RIT-Launch-Initiative/GSW/blob/main/lib/ipc/shm.go#L128>)
+### func \(\*ShmHandler\) [Read](<https://github.com/RIT-Launch-Initiative/GSW/blob/main/lib/ipc/shm.go#L126>)
 
 ```go
 func (handler *ShmHandler) Read() ([]byte, error)
@@ -89,7 +89,7 @@ func (handler *ShmHandler) Read() ([]byte, error)
 Read reads data from shared memory
 
 <a name="ShmHandler.ReadNoTimestamp"></a>
-### func \(\*ShmHandler\) [ReadNoTimestamp](<https://github.com/RIT-Launch-Initiative/GSW/blob/main/lib/ipc/shm.go#L138>)
+### func \(\*ShmHandler\) [ReadNoTimestamp](<https://github.com/RIT-Launch-Initiative/GSW/blob/main/lib/ipc/shm.go#L136>)
 
 ```go
 func (handler *ShmHandler) ReadNoTimestamp() ([]byte, error)
@@ -98,7 +98,7 @@ func (handler *ShmHandler) ReadNoTimestamp() ([]byte, error)
 ReadNoTimestamp reads data from shared memory without the timestamp
 
 <a name="ShmHandler.Write"></a>
-### func \(\*ShmHandler\) [Write](<https://github.com/RIT-Launch-Initiative/GSW/blob/main/lib/ipc/shm.go#L114>)
+### func \(\*ShmHandler\) [Write](<https://github.com/RIT-Launch-Initiative/GSW/blob/main/lib/ipc/shm.go#L112>)
 
 ```go
 func (handler *ShmHandler) Write(data []byte) error
