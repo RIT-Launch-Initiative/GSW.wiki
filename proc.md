@@ -29,7 +29,7 @@ func DatabaseWriter(handler db.Handler, packet tlm.TelemetryPacket, channel chan
 DatabaseWriter writes telemetry data to the database It reads data from the channel and writes it to the database
 
 <a name="GetPacketSize"></a>
-## func [GetPacketSize](<https://github.com/RIT-Launch-Initiative/GSW/blob/main/proc/vcm.go#L72>)
+## func [GetPacketSize](<https://github.com/RIT-Launch-Initiative/GSW/blob/main/proc/vcm.go#L79>)
 
 ```go
 func GetPacketSize(packet tlm.TelemetryPacket) int
