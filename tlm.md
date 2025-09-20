@@ -19,7 +19,7 @@ import "github.com/AarC10/GSW-V2/lib/tlm"
 
 
 <a name="InterpretFloat"></a>
-## func [InterpretFloat](<https://github.com/RIT-Launch-Initiative/GSW/blob/main/lib/tlm/tlm_interpreter.go#L81>)
+## func InterpretFloat
 
 ```go
 func InterpretFloat(data []byte, endianness string) (interface{}, error)
@@ -28,7 +28,7 @@ func InterpretFloat(data []byte, endianness string) (interface{}, error)
 InterpretFloat interprets a byte slice as a floating point number. The endianness parameter specifies the byte order of the data. Size of the data must be 4 or 8 bytes.
 
 <a name="InterpretMeasurementValue"></a>
-## func [InterpretMeasurementValue](<https://github.com/RIT-Launch-Initiative/GSW/blob/main/lib/tlm/tlm_interpreter.go#L100>)
+## func InterpretMeasurementValue
 
 ```go
 func InterpretMeasurementValue(measurement Measurement, data []byte) (interface{}, error)
@@ -37,7 +37,7 @@ func InterpretMeasurementValue(measurement Measurement, data []byte) (interface{
 InterpretMeasurementValue interprets a byte slice as a value for a measurement. The measurement parameter specifies the type and endianness of the data. The function returns the interpreted value and an error if the interpretation fails.
 
 <a name="InterpretMeasurementValueString"></a>
-## func [InterpretMeasurementValueString](<https://github.com/RIT-Launch-Initiative/GSW/blob/main/lib/tlm/tlm_interpreter.go#L152>)
+## func InterpretMeasurementValueString
 
 ```go
 func InterpretMeasurementValueString(measurement Measurement, data []byte) (string, error)
@@ -46,7 +46,7 @@ func InterpretMeasurementValueString(measurement Measurement, data []byte) (stri
 InterpretMeasurementValueString interprets a byte slice as a value for a measurement and returns a string representation. The measurement parameter specifies the type and endianness of the data. The function returns the interpreted value as a string and an error if the interpretation fails.
 
 <a name="InterpretSignedInteger"></a>
-## func [InterpretSignedInteger](<https://github.com/RIT-Launch-Initiative/GSW/blob/main/lib/tlm/tlm_interpreter.go#L58>)
+## func InterpretSignedInteger
 
 ```go
 func InterpretSignedInteger(data []byte, endianness string) (interface{}, error)
@@ -55,7 +55,7 @@ func InterpretSignedInteger(data []byte, endianness string) (interface{}, error)
 InterpretSignedInteger interprets a byte slice as a signed integer. The endianness parameter specifies the byte order of the data. Size of the data must be 1, 2, 4, or 8 bytes.
 
 <a name="InterpretUnsignedInteger"></a>
-## func [InterpretUnsignedInteger](<https://github.com/RIT-Launch-Initiative/GSW/blob/main/lib/tlm/tlm_interpreter.go#L30>)
+## func InterpretUnsignedInteger
 
 ```go
 func InterpretUnsignedInteger(data []byte, endianness string) (interface{}, error)
@@ -64,7 +64,7 @@ func InterpretUnsignedInteger(data []byte, endianness string) (interface{}, erro
 InterpretUnsignedInteger interprets a byte slice as an unsigned integer. The endianness parameter specifies the byte order of the data. Size of the data must be 1, 2, 4, or 8 bytes.
 
 <a name="Measurement"></a>
-## type [Measurement](<https://github.com/RIT-Launch-Initiative/GSW/blob/main/lib/tlm/tlm_interpreter.go#L11-L18>)
+## type Measurement
 
 Measurement represents a single measurement in a telemetry packet.
 
@@ -80,7 +80,7 @@ type Measurement struct {
 ```
 
 <a name="Measurement.String"></a>
-### func \(Measurement\) [String](<https://github.com/RIT-Launch-Initiative/GSW/blob/main/lib/tlm/tlm_interpreter.go#L181>)
+### func \(Measurement\) String
 
 ```go
 func (m Measurement) String() string
@@ -89,7 +89,7 @@ func (m Measurement) String() string
 String returns a string representation of the measurement.
 
 <a name="TelemetryPacket"></a>
-## type [TelemetryPacket](<https://github.com/RIT-Launch-Initiative/GSW/blob/main/lib/tlm/tlm_interpreter.go#L21-L25>)
+## type TelemetryPacket
 
 TelemetryPacket represents information about a telemetry packet received over Ethernet.
 

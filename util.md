@@ -15,7 +15,7 @@ import "github.com/AarC10/GSW-V2/lib/util"
 
 
 <a name="Base16String"></a>
-## func [Base16String](<https://github.com/RIT-Launch-Initiative/GSW/blob/main/lib/util/byte_to_str.go#L14>)
+## func Base16String
 
 ```go
 func Base16String(b []byte, groupSize int) string
@@ -24,7 +24,7 @@ func Base16String(b []byte, groupSize int) string
 Base16String returns a string representation of the byte slice in base 16
 
 <a name="Base16StringNoHeader"></a>
-## func [Base16StringNoHeader](<https://github.com/RIT-Launch-Initiative/GSW/blob/main/lib/util/byte_to_str.go#L24>)
+## func Base16StringNoHeader
 
 ```go
 func Base16StringNoHeader(b []byte, groupSize int) string
@@ -33,7 +33,7 @@ func Base16StringNoHeader(b []byte, groupSize int) string
 Base16StringNoHeader returns a string representation of the byte slice in base 16 without the header
 
 <a name="Base2String"></a>
-## func [Base2String](<https://github.com/RIT-Launch-Initiative/GSW/blob/main/lib/util/byte_to_str.go#L9>)
+## func Base2String
 
 ```go
 func Base2String(b []byte, groupSize int) string
@@ -42,7 +42,7 @@ func Base2String(b []byte, groupSize int) string
 Base2String returns a string representation of the byte slice in base 2
 
 <a name="Base2StringNoHeader"></a>
-## func [Base2StringNoHeader](<https://github.com/RIT-Launch-Initiative/GSW/blob/main/lib/util/byte_to_str.go#L19>)
+## func Base2StringNoHeader
 
 ```go
 func Base2StringNoHeader(b []byte, groupSize int) string

@@ -18,7 +18,7 @@ import "github.com/AarC10/GSW-V2/lib/logger"
 
 
 <a name="Debug"></a>
-## func [Debug](<https://github.com/RIT-Launch-Initiative/GSW/blob/main/lib/logger/logger.go#L214>)
+## func Debug
 
 ```go
 func Debug(message string, fields ...zap.Field)
@@ -27,7 +27,7 @@ func Debug(message string, fields ...zap.Field)
 Debug logs a debug message
 
 <a name="Error"></a>
-## func [Error](<https://github.com/RIT-Launch-Initiative/GSW/blob/main/lib/logger/logger.go#L224>)
+## func Error
 
 ```go
 func Error(message string, fields ...zap.Field)
@@ -36,7 +36,7 @@ func Error(message string, fields ...zap.Field)
 Error logs an error message
 
 <a name="Fatal"></a>
-## func [Fatal](<https://github.com/RIT-Launch-Initiative/GSW/blob/main/lib/logger/logger.go#L219>)
+## func Fatal
 
 ```go
 func Fatal(message string, fields ...zap.Field)
@@ -45,7 +45,7 @@ func Fatal(message string, fields ...zap.Field)
 Fatal logs a fatal message
 
 <a name="Info"></a>
-## func [Info](<https://github.com/RIT-Launch-Initiative/GSW/blob/main/lib/logger/logger.go#L204>)
+## func Info
 
 ```go
 func Info(message string, fields ...zap.Field)
@@ -54,7 +54,7 @@ func Info(message string, fields ...zap.Field)
 Info logs an info message
 
 <a name="InitLogger"></a>
-## func [InitLogger](<https://github.com/RIT-Launch-Initiative/GSW/blob/main/lib/logger/logger.go#L19>)
+## func InitLogger
 
 ```go
 func InitLogger()
@@ -63,7 +63,7 @@ func InitLogger()
 InitLogger Initializes the logger Configured using the logger.yaml file in the data/config directory If the file is not found, the logger will default to a development logger
 
 <a name="Panic"></a>
-## func [Panic](<https://github.com/RIT-Launch-Initiative/GSW/blob/main/lib/logger/logger.go#L229>)
+## func Panic
 
 ```go
 func Panic(message string, fields ...zap.Field)
@@ -72,7 +72,7 @@ func Panic(message string, fields ...zap.Field)
 Panic logs a panic message
 
 <a name="Warn"></a>
-## func [Warn](<https://github.com/RIT-Launch-Initiative/GSW/blob/main/lib/logger/logger.go#L209>)
+## func Warn
 
 ```go
 func Warn(message string, fields ...zap.Field)

@@ -21,7 +21,7 @@ import "github.com/AarC10/GSW-V2/lib/ipc"
 
 
 <a name="Reader"></a>
-## type [Reader](<https://github.com/RIT-Launch-Initiative/GSW/blob/main/lib/ipc/ipc.go#L10-L13>)
+## type Reader
 
 Reader is an interface for receiving data across processes
 
@@ -33,7 +33,7 @@ type Reader interface {
 ```
 
 <a name="ShmHandler"></a>
-## type [ShmHandler](<https://github.com/RIT-Launch-Initiative/GSW/blob/main/lib/ipc/shm.go#L14-L20>)
+## type ShmHandler
 
 ShmHandler is a shared memory handler for inter\-process communication
 
@@ -44,7 +44,7 @@ type ShmHandler struct {
 ```
 
 <a name="CreateShmHandler"></a>
-### func [CreateShmHandler](<https://github.com/RIT-Launch-Initiative/GSW/blob/main/lib/ipc/shm.go#L30>)
+### func CreateShmHandler
 
 ```go
 func CreateShmHandler(identifier string, size int, isWriter bool, shmDir string) (*ShmHandler, error)
@@ -53,7 +53,7 @@ func CreateShmHandler(identifier string, size int, isWriter bool, shmDir string)
 CreateShmHandler creates a shared memory handler for inter\-process communication
 
 <a name="CreateShmReader"></a>
-### func [CreateShmReader](<https://github.com/RIT-Launch-Initiative/GSW/blob/main/lib/ipc/shm.go#L78>)
+### func CreateShmReader
 
 ```go
 func CreateShmReader(identifier string, shmDir string) (*ShmHandler, error)
@@ -62,7 +62,7 @@ func CreateShmReader(identifier string, shmDir string) (*ShmHandler, error)
 CreateShmReader creates a shared memory reader for inter\-process communication
 
 <a name="ShmHandler.Cleanup"></a>
-### func \(\*ShmHandler\) [Cleanup](<https://github.com/RIT-Launch-Initiative/GSW/blob/main/lib/ipc/shm.go#L89>)
+### func \(\*ShmHandler\) Cleanup
 
 ```go
 func (handler *ShmHandler) Cleanup()
@@ -71,7 +71,7 @@ func (handler *ShmHandler) Cleanup()
 Cleanup cleans up the shared memory handler and removes the shared memory file
 
 <a name="ShmHandler.LastUpdate"></a>
-### func \(\*ShmHandler\) [LastUpdate](<https://github.com/RIT-Launch-Initiative/GSW/blob/main/lib/ipc/shm.go#L146>)
+### func \(\*ShmHandler\) LastUpdate
 
 ```go
 func (handler *ShmHandler) LastUpdate() time.Time
@@ -80,7 +80,7 @@ func (handler *ShmHandler) LastUpdate() time.Time
 LastUpdate returns the last update time of the shared memory
 
 <a name="ShmHandler.Read"></a>
-### func \(\*ShmHandler\) [Read](<https://github.com/RIT-Launch-Initiative/GSW/blob/main/lib/ipc/shm.go#L126>)
+### func \(\*ShmHandler\) Read
 
 ```go
 func (handler *ShmHandler) Read() ([]byte, error)
@@ -89,7 +89,7 @@ func (handler *ShmHandler) Read() ([]byte, error)
 Read reads data from shared memory
 
 <a name="ShmHandler.ReadNoTimestamp"></a>
-### func \(\*ShmHandler\) [ReadNoTimestamp](<https://github.com/RIT-Launch-Initiative/GSW/blob/main/lib/ipc/shm.go#L136>)
+### func \(\*ShmHandler\) ReadNoTimestamp
 
 ```go
 func (handler *ShmHandler) ReadNoTimestamp() ([]byte, error)
@@ -98,7 +98,7 @@ func (handler *ShmHandler) ReadNoTimestamp() ([]byte, error)
 ReadNoTimestamp reads data from shared memory without the timestamp
 
 <a name="ShmHandler.Write"></a>
-### func \(\*ShmHandler\) [Write](<https://github.com/RIT-Launch-Initiative/GSW/blob/main/lib/ipc/shm.go#L112>)
+### func \(\*ShmHandler\) Write
 
 ```go
 func (handler *ShmHandler) Write(data []byte) error
@@ -107,7 +107,7 @@ func (handler *ShmHandler) Write(data []byte) error
 Write writes data to shared memory
 
 <a name="Writer"></a>
-## type [Writer](<https://github.com/RIT-Launch-Initiative/GSW/blob/main/lib/ipc/ipc.go#L4-L7>)
+## type Writer
 
 Writer is an interface for sending data across processes
 

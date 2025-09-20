@@ -20,7 +20,7 @@ import "github.com/AarC10/GSW-V2/proc"
 
 
 <a name="DatabaseWriter"></a>
-## func [DatabaseWriter](<https://github.com/RIT-Launch-Initiative/GSW/blob/main/proc/db_write.go#L12>)
+## func DatabaseWriter
 
 ```go
 func DatabaseWriter(handler db.Handler, packet tlm.TelemetryPacket, channel chan []byte)
@@ -29,7 +29,7 @@ func DatabaseWriter(handler db.Handler, packet tlm.TelemetryPacket, channel chan
 DatabaseWriter writes telemetry data to the database It reads data from the channel and writes it to the database
 
 <a name="GetPacketSize"></a>
-## func [GetPacketSize](<https://github.com/RIT-Launch-Initiative/GSW/blob/main/proc/vcm.go#L79>)
+## func GetPacketSize
 
 ```go
 func GetPacketSize(packet tlm.TelemetryPacket) int
@@ -38,7 +38,7 @@ func GetPacketSize(packet tlm.TelemetryPacket) int
 GetPacketSize returns the size of a telemetry packet in bytes
 
 <a name="ResetConfig"></a>
-## func [ResetConfig](<https://github.com/RIT-Launch-Initiative/GSW/blob/main/proc/vcm.go#L20>)
+## func ResetConfig
 
 ```go
 func ResetConfig()
@@ -47,7 +47,7 @@ func ResetConfig()
 ResetConfig resets the global configuration
 
 <a name="TelemetryPacketReader"></a>
-## func [TelemetryPacketReader](<https://github.com/RIT-Launch-Initiative/GSW/blob/main/proc/decom.go#L86>)
+## func TelemetryPacketReader
 
 ```go
 func TelemetryPacketReader(packet tlm.TelemetryPacket, outChannel chan []byte, shmDir string)
@@ -56,7 +56,7 @@ func TelemetryPacketReader(packet tlm.TelemetryPacket, outChannel chan []byte, s
 TelemetryPacketReader is a goroutine that reads telemetry data from shared memory and sends it to an output channel
 
 <a name="TelemetryPacketWriter"></a>
-## func [TelemetryPacketWriter](<https://github.com/RIT-Launch-Initiative/GSW/blob/main/proc/decom.go#L24>)
+## func TelemetryPacketWriter
 
 ```go
 func TelemetryPacketWriter(packet tlm.TelemetryPacket, outChannel chan []byte, shmDir string)
@@ -65,7 +65,7 @@ func TelemetryPacketWriter(packet tlm.TelemetryPacket, outChannel chan []byte, s
 TelemetryPacketWriter is a goroutine that listens for telemetry data on a UDP port and writes it to shared memory
 
 <a name="UpdateMeasurementGroup"></a>
-## func [UpdateMeasurementGroup](<https://github.com/RIT-Launch-Initiative/GSW/blob/main/proc/db_write.go#L40>)
+## func UpdateMeasurementGroup
 
 ```go
 func UpdateMeasurementGroup(packet tlm.TelemetryPacket, measurements db.MeasurementGroup, data []byte)
@@ -74,7 +74,7 @@ func UpdateMeasurementGroup(packet tlm.TelemetryPacket, measurements db.Measurem
 UpdateMeasurementGroup updates the values of the measurements in the MeasurementGroup
 
 <a name="Configuration"></a>
-## type [Configuration](<https://github.com/RIT-Launch-Initiative/GSW/blob/main/proc/vcm.go#L11-L15>)
+## type Configuration
 
 Configuration is a struct that holds the configuration for the GSW
 
@@ -93,7 +93,7 @@ var GswConfig Configuration // TODO: Make global safer
 ```
 
 <a name="ParseConfig"></a>
-### func [ParseConfig](<https://github.com/RIT-Launch-Initiative/GSW/blob/main/proc/vcm.go#L25>)
+### func ParseConfig
 
 ```go
 func ParseConfig(filename string) (*Configuration, error)
@@ -102,7 +102,7 @@ func ParseConfig(filename string) (*Configuration, error)
 ParseConfig parses a YAML configuration file and returns a Configuration struct
 
 <a name="ParseConfigBytes"></a>
-### func [ParseConfigBytes](<https://github.com/RIT-Launch-Initiative/GSW/blob/main/proc/vcm.go#L34>)
+### func ParseConfigBytes
 
 ```go
 func ParseConfigBytes(data []byte) (*Configuration, error)
