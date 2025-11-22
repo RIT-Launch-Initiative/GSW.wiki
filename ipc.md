@@ -9,26 +9,41 @@ import "github.com/AarC10/GSW-V2/lib/ipc"
 ## Index
 
 - [type Reader](<#Reader>)
+- [type ReaderMessage](<#ReaderMessage>)
 - [type ShmHandler](<#ShmHandler>)
-  - [func CreateShmHandler\(identifier string, size int, isWriter bool, shmDir string\) \(\*ShmHandler, error\)](<#CreateShmHandler>)
   - [func CreateShmReader\(identifier string, shmDir string\) \(\*ShmHandler, error\)](<#CreateShmReader>)
+  - [func NewShmHandler\(identifier string, telemetryPacketSize int, isWriter bool, shmDir string\) \(\*ShmHandler, error\)](<#NewShmHandler>)
   - [func \(handler \*ShmHandler\) Cleanup\(\)](<#ShmHandler.Cleanup>)
-  - [func \(handler \*ShmHandler\) LastUpdate\(\) time.Time](<#ShmHandler.LastUpdate>)
-  - [func \(handler \*ShmHandler\) Read\(\) \(\[\]byte, error\)](<#ShmHandler.Read>)
-  - [func \(handler \*ShmHandler\) ReadNoTimestamp\(\) \(\[\]byte, error\)](<#ShmHandler.ReadNoTimestamp>)
+  - [func \(handler \*ShmHandler\) Read\(\) \(ReaderMessage, error\)](<#ShmHandler.Read>)
+  - [func \(handler \*ShmHandler\) ReadRaw\(\) \(\[\]byte, error\)](<#ShmHandler.ReadRaw>)
   - [func \(handler \*ShmHandler\) Write\(data \[\]byte\) error](<#ShmHandler.Write>)
+- [type ShmReaderMessage](<#ShmReaderMessage>)
+  - [func \(m \*ShmReaderMessage\) Data\(\) \[\]byte](<#ShmReaderMessage.Data>)
+  - [func \(m \*ShmReaderMessage\) Futex\(\) uint32](<#ShmReaderMessage.Futex>)
+  - [func \(m \*ShmReaderMessage\) ReceiveTimestamp\(\) uint64](<#ShmReaderMessage.ReceiveTimestamp>)
 - [type Writer](<#Writer>)
 
 
 <a name="Reader"></a>
 ## type Reader
 
-Reader is an interface for receiving data across processes
+Reader implements a blocking interface for reading from IPC. This is not thread safe.
 
 ```go
 type Reader interface {
-    Read() ([]byte, error)
+    Read() (ReaderMessage, error)
     Cleanup()
+}
+```
+
+<a name="ReaderMessage"></a>
+## type ReaderMessage
+
+ReaderMessage represents data read from IPC.
+
+```go
+type ReaderMessage interface {
+    Data() []byte
 }
 ```
 
@@ -43,15 +58,6 @@ type ShmHandler struct {
 }
 ```
 
-<a name="CreateShmHandler"></a>
-### func CreateShmHandler
-
-```go
-func CreateShmHandler(identifier string, size int, isWriter bool, shmDir string) (*ShmHandler, error)
-```
-
-CreateShmHandler creates a shared memory handler for inter\-process communication
-
 <a name="CreateShmReader"></a>
 ### func CreateShmReader
 
@@ -60,6 +66,15 @@ func CreateShmReader(identifier string, shmDir string) (*ShmHandler, error)
 ```
 
 CreateShmReader creates a shared memory reader for inter\-process communication
+
+<a name="NewShmHandler"></a>
+### func NewShmHandler
+
+```go
+func NewShmHandler(identifier string, telemetryPacketSize int, isWriter bool, shmDir string) (*ShmHandler, error)
+```
+
+NewShmHandler creates a shared memory handler for inter\-process communication
 
 <a name="ShmHandler.Cleanup"></a>
 ### func \(\*ShmHandler\) Cleanup
@@ -70,32 +85,23 @@ func (handler *ShmHandler) Cleanup()
 
 Cleanup cleans up the shared memory handler and removes the shared memory file
 
-<a name="ShmHandler.LastUpdate"></a>
-### func \(\*ShmHandler\) LastUpdate
-
-```go
-func (handler *ShmHandler) LastUpdate() time.Time
-```
-
-LastUpdate returns the last update time of the shared memory
-
 <a name="ShmHandler.Read"></a>
 ### func \(\*ShmHandler\) Read
 
 ```go
-func (handler *ShmHandler) Read() ([]byte, error)
+func (handler *ShmHandler) Read() (ReaderMessage, error)
 ```
 
-Read reads data from shared memory
+Read the current message in shared memory.
 
-<a name="ShmHandler.ReadNoTimestamp"></a>
-### func \(\*ShmHandler\) ReadNoTimestamp
+<a name="ShmHandler.ReadRaw"></a>
+### func \(\*ShmHandler\) ReadRaw
 
 ```go
-func (handler *ShmHandler) ReadNoTimestamp() ([]byte, error)
+func (handler *ShmHandler) ReadRaw() ([]byte, error)
 ```
 
-ReadNoTimestamp reads data from shared memory without the timestamp
+ReadRaw returns a copy of the current packet in SHM.
 
 <a name="ShmHandler.Write"></a>
 ### func \(\*ShmHandler\) Write
@@ -104,7 +110,45 @@ ReadNoTimestamp reads data from shared memory without the timestamp
 func (handler *ShmHandler) Write(data []byte) error
 ```
 
-Write writes data to shared memory
+Write sends a message to shared memory
+
+<a name="ShmReaderMessage"></a>
+## type ShmReaderMessage
+
+ShmReaderMessage is a message read by an ShmHandler
+
+```go
+type ShmReaderMessage struct {
+    // contains filtered or unexported fields
+}
+```
+
+<a name="ShmReaderMessage.Data"></a>
+### func \(\*ShmReaderMessage\) Data
+
+```go
+func (m *ShmReaderMessage) Data() []byte
+```
+
+Data returns the message data.
+
+<a name="ShmReaderMessage.Futex"></a>
+### func \(\*ShmReaderMessage\) Futex
+
+```go
+func (m *ShmReaderMessage) Futex() uint32
+```
+
+ReceiveTimestamp returns the message futex value \(an incrementing counter\). This could be used to estimate message loss.
+
+<a name="ShmReaderMessage.ReceiveTimestamp"></a>
+### func \(\*ShmReaderMessage\) ReceiveTimestamp
+
+```go
+func (m *ShmReaderMessage) ReceiveTimestamp() uint64
+```
+
+ReceiveTimestamp returns the unix timestamp when the message was received \(nanoseconds since epoch\).
 
 <a name="Writer"></a>
 ## type Writer

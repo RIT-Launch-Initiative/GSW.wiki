@@ -10,10 +10,12 @@ import "github.com/AarC10/GSW-V2/proc"
 
 - [func DatabaseWriter\(handler db.Handler, packet tlm.TelemetryPacket, channel chan \[\]byte\)](<#DatabaseWriter>)
 - [func GetPacketSize\(packet tlm.TelemetryPacket\) int](<#GetPacketSize>)
+- [func NewIpcShmReaderForPacket\(packet tlm.TelemetryPacket, shmDir string\) \(ipc.Reader, error\)](<#NewIpcShmReaderForPacket>)
+- [func ReadTelemetryConfigFromShm\(shmDir string\) \(\[\]byte, error\)](<#ReadTelemetryConfigFromShm>)
 - [func ResetConfig\(\)](<#ResetConfig>)
-- [func TelemetryPacketReader\(packet tlm.TelemetryPacket, outChannel chan \[\]byte, shmDir string\)](<#TelemetryPacketReader>)
 - [func TelemetryPacketWriter\(packet tlm.TelemetryPacket, outChannel chan \[\]byte, shmDir string\)](<#TelemetryPacketWriter>)
 - [func UpdateMeasurementGroup\(packet tlm.TelemetryPacket, measurements db.MeasurementGroup, data \[\]byte\)](<#UpdateMeasurementGroup>)
+- [func WriteTelemetryConfigToShm\(shmDir string, data \[\]byte\) \(cleanup func\(\), err error\)](<#WriteTelemetryConfigToShm>)
 - [type Configuration](<#Configuration>)
   - [func ParseConfig\(filename string\) \(\*Configuration, error\)](<#ParseConfig>)
   - [func ParseConfigBytes\(data \[\]byte\) \(\*Configuration, error\)](<#ParseConfigBytes>)
@@ -37,6 +39,24 @@ func GetPacketSize(packet tlm.TelemetryPacket) int
 
 GetPacketSize returns the size of a telemetry packet in bytes
 
+<a name="NewIpcShmReaderForPacket"></a>
+## func NewIpcShmReaderForPacket
+
+```go
+func NewIpcShmReaderForPacket(packet tlm.TelemetryPacket, shmDir string) (ipc.Reader, error)
+```
+
+NewIpcShmReaderForPacket creates a shared memory IPC reader for a telemetry packet.
+
+<a name="ReadTelemetryConfigFromShm"></a>
+## func ReadTelemetryConfigFromShm
+
+```go
+func ReadTelemetryConfigFromShm(shmDir string) ([]byte, error)
+```
+
+ReadTelemetryConfigFromShm reads the config from SHM and returns it.
+
 <a name="ResetConfig"></a>
 ## func ResetConfig
 
@@ -45,15 +65,6 @@ func ResetConfig()
 ```
 
 ResetConfig resets the global configuration
-
-<a name="TelemetryPacketReader"></a>
-## func TelemetryPacketReader
-
-```go
-func TelemetryPacketReader(packet tlm.TelemetryPacket, outChannel chan []byte, shmDir string)
-```
-
-TelemetryPacketReader is a goroutine that reads telemetry data from shared memory and sends it to an output channel
 
 <a name="TelemetryPacketWriter"></a>
 ## func TelemetryPacketWriter
@@ -72,6 +83,15 @@ func UpdateMeasurementGroup(packet tlm.TelemetryPacket, measurements db.Measurem
 ```
 
 UpdateMeasurementGroup updates the values of the measurements in the MeasurementGroup
+
+<a name="WriteTelemetryConfigToShm"></a>
+## func WriteTelemetryConfigToShm
+
+```go
+func WriteTelemetryConfigToShm(shmDir string, data []byte) (cleanup func(), err error)
+```
+
+WriteTelemetryConfigToShm writes to the config in SHM, returning a cleanup function to remove it.
 
 <a name="Configuration"></a>
 ## type Configuration

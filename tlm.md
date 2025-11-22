@@ -25,7 +25,7 @@ import "github.com/AarC10/GSW-V2/lib/tlm"
 func InterpretFloat(data []byte, endianness string) (interface{}, error)
 ```
 
-InterpretFloat interprets a byte slice as a floating point number. The endianness parameter specifies the byte order of the data. Size of the data must be 4 or 8 bytes.
+InterpretFloat interprets a byte slice as a floating point number. The endianness parameter specifies the byte order of the data. Size of the data must be 1\-8 bytes.
 
 <a name="InterpretMeasurementValue"></a>
 ## func InterpretMeasurementValue
@@ -52,7 +52,7 @@ InterpretMeasurementValueString interprets a byte slice as a value for a measure
 func InterpretSignedInteger(data []byte, endianness string) (interface{}, error)
 ```
 
-InterpretSignedInteger interprets a byte slice as a signed integer. The endianness parameter specifies the byte order of the data. Size of the data must be 1, 2, 4, or 8 bytes.
+InterpretSignedInteger interprets a byte slice as a signed integer. The endianness parameter specifies the byte order of the data. Size of the data must be 1\-8 bytes.
 
 <a name="InterpretUnsignedInteger"></a>
 ## func InterpretUnsignedInteger
@@ -61,7 +61,7 @@ InterpretSignedInteger interprets a byte slice as a signed integer. The endianne
 func InterpretUnsignedInteger(data []byte, endianness string) (interface{}, error)
 ```
 
-InterpretUnsignedInteger interprets a byte slice as an unsigned integer. The endianness parameter specifies the byte order of the data. Size of the data must be 1, 2, 4, or 8 bytes.
+InterpretUnsignedInteger interprets a byte slice as an unsigned integer. The endianness parameter specifies the byte order of the data. Size of the data must be 1\-8 bytes.
 
 <a name="Measurement"></a>
 ## type Measurement
