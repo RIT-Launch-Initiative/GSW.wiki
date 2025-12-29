@@ -14,7 +14,7 @@ import "github.com/AarC10/GSW-V2/lib/ipc"
   - [func CreateShmReader\(identifier string, shmDir string\) \(\*ShmHandler, error\)](<#CreateShmReader>)
   - [func NewShmHandler\(identifier string, telemetryPacketSize int, isWriter bool, shmDir string\) \(\*ShmHandler, error\)](<#NewShmHandler>)
   - [func \(handler \*ShmHandler\) Cleanup\(\)](<#ShmHandler.Cleanup>)
-  - [func \(handler \*ShmHandler\) Read\(\) \(ReaderMessage, error\)](<#ShmHandler.Read>)
+  - [func \(handler \*ShmHandler\) Read\(ctx context.Context\) \(ReaderMessage, error\)](<#ShmHandler.Read>)
   - [func \(handler \*ShmHandler\) ReadRaw\(\) \(\[\]byte, error\)](<#ShmHandler.ReadRaw>)
   - [func \(handler \*ShmHandler\) Write\(data \[\]byte\) error](<#ShmHandler.Write>)
 - [type ShmReaderMessage](<#ShmReaderMessage>)
@@ -31,7 +31,7 @@ Reader implements a blocking interface for reading from IPC. This is not thread 
 
 ```go
 type Reader interface {
-    Read() (ReaderMessage, error)
+    Read(ctx context.Context) (ReaderMessage, error)
     Cleanup()
 }
 ```
@@ -89,7 +89,7 @@ Cleanup cleans up the shared memory handler and removes the shared memory file
 ### func \(\*ShmHandler\) Read
 
 ```go
-func (handler *ShmHandler) Read() (ReaderMessage, error)
+func (handler *ShmHandler) Read(ctx context.Context) (ReaderMessage, error)
 ```
 
 Read the current message in shared memory.
