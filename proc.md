@@ -13,7 +13,7 @@ import "github.com/AarC10/GSW-V2/proc"
 - [func NewIpcShmReaderForPacket\(packet tlm.TelemetryPacket, shmDir string\) \(ipc.Reader, error\)](<#NewIpcShmReaderForPacket>)
 - [func ReadTelemetryConfigFromShm\(shmDir string\) \(\[\]byte, error\)](<#ReadTelemetryConfigFromShm>)
 - [func ResetConfig\(\)](<#ResetConfig>)
-- [func TelemetryPacketWriter\(packet tlm.TelemetryPacket, outChannel chan \[\]byte, shmDir string\)](<#TelemetryPacketWriter>)
+- [func TelemetryPacketWriter\(ctx context.Context, packet tlm.TelemetryPacket, outChannel chan \[\]byte, shmDir string\) error](<#TelemetryPacketWriter>)
 - [func UpdateMeasurementGroup\(packet tlm.TelemetryPacket, measurements db.MeasurementGroup, data \[\]byte\)](<#UpdateMeasurementGroup>)
 - [func WriteTelemetryConfigToShm\(shmDir string, data \[\]byte\) \(cleanup func\(\), err error\)](<#WriteTelemetryConfigToShm>)
 - [type Configuration](<#Configuration>)
@@ -70,7 +70,7 @@ ResetConfig resets the global configuration
 ## func TelemetryPacketWriter
 
 ```go
-func TelemetryPacketWriter(packet tlm.TelemetryPacket, outChannel chan []byte, shmDir string)
+func TelemetryPacketWriter(ctx context.Context, packet tlm.TelemetryPacket, outChannel chan []byte, shmDir string) error
 ```
 
 TelemetryPacketWriter is a goroutine that listens for telemetry data on a UDP port and writes it to shared memory

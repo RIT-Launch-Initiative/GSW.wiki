@@ -13,6 +13,7 @@ import "github.com/AarC10/GSW-V2/lib/logger"
 - [func Fatal\(message string, fields ...zap.Field\)](<#Fatal>)
 - [func Info\(message string, fields ...zap.Field\)](<#Info>)
 - [func InitLogger\(\)](<#InitLogger>)
+- [func Log\(\) \*zap.Logger](<#Log>)
 - [func Panic\(message string, fields ...zap.Field\)](<#Panic>)
 - [func Warn\(message string, fields ...zap.Field\)](<#Warn>)
 
@@ -61,6 +62,15 @@ func InitLogger()
 ```
 
 InitLogger Initializes the logger Configured using the logger.yaml file in the data/config directory If the file is not found, the logger will default to a development logger
+
+<a name="Log"></a>
+## func Log
+
+```go
+func Log() *zap.Logger
+```
+
+Log retrieves the underlying zap logger
 
 <a name="Panic"></a>
 ## func Panic
