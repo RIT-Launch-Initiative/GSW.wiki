@@ -8,7 +8,7 @@ import "github.com/AarC10/GSW-V2/proc"
 
 ## Index
 
-- [func DatabaseWriter\(handler db.Handler, packet tlm.TelemetryPacket, channel chan \[\]byte\)](<#DatabaseWriter>)
+- [func DatabaseWriter\(ctx context.Context, handler db.Handler, packet tlm.TelemetryPacket, channel chan \[\]byte\)](<#DatabaseWriter>)
 - [func GetPacketSize\(packet tlm.TelemetryPacket\) int](<#GetPacketSize>)
 - [func NewIpcShmReaderForPacket\(packet tlm.TelemetryPacket, shmDir string\) \(ipc.Reader, error\)](<#NewIpcShmReaderForPacket>)
 - [func ReadTelemetryConfigFromShm\(shmDir string\) \(\[\]byte, error\)](<#ReadTelemetryConfigFromShm>)
@@ -25,7 +25,7 @@ import "github.com/AarC10/GSW-V2/proc"
 ## func DatabaseWriter
 
 ```go
-func DatabaseWriter(handler db.Handler, packet tlm.TelemetryPacket, channel chan []byte)
+func DatabaseWriter(ctx context.Context, handler db.Handler, packet tlm.TelemetryPacket, channel chan []byte)
 ```
 
 DatabaseWriter writes telemetry data to the database It reads data from the channel and writes it to the database
