@@ -9,14 +9,30 @@ import "github.com/AarC10/GSW-V2/lib/db"
 ## Index
 
 - [func CreateQuery\(measurements MeasurementGroup\) string](<#CreateQuery>)
+- [type BatchHandler](<#BatchHandler>)
 - [type Handler](<#Handler>)
+- [type InfluxDBV1Config](<#InfluxDBV1Config>)
 - [type InfluxDBV1Handler](<#InfluxDBV1Handler>)
   - [func \(h \*InfluxDBV1Handler\) Close\(\) error](<#InfluxDBV1Handler.Close>)
   - [func \(h \*InfluxDBV1Handler\) CreateQuery\(measurements MeasurementGroup\) string](<#InfluxDBV1Handler.CreateQuery>)
   - [func \(h \*InfluxDBV1Handler\) Initialize\(host string, port int\) error](<#InfluxDBV1Handler.Initialize>)
+  - [func \(h \*InfluxDBV1Handler\) InitializeWithConfig\(cfg InfluxDBV1Config\) error](<#InfluxDBV1Handler.InitializeWithConfig>)
   - [func \(h \*InfluxDBV1Handler\) Insert\(measurements MeasurementGroup\) error](<#InfluxDBV1Handler.Insert>)
+- [type InfluxDBV2Config](<#InfluxDBV2Config>)
+- [type InfluxDBV2Handler](<#InfluxDBV2Handler>)
+  - [func \(handler \*InfluxDBV2Handler\) BlockingInsert\(ctx context.Context, measurements MeasurementGroup\) error](<#InfluxDBV2Handler.BlockingInsert>)
+  - [func \(handler \*InfluxDBV2Handler\) Close\(\) error](<#InfluxDBV2Handler.Close>)
+  - [func \(handler \*InfluxDBV2Handler\) CreateQuery\(\_ MeasurementGroup\) string](<#InfluxDBV2Handler.CreateQuery>)
+  - [func \(handler \*InfluxDBV2Handler\) Flush\(\) error](<#InfluxDBV2Handler.Flush>)
+  - [func \(handler \*InfluxDBV2Handler\) Initialize\(host string, port int\) error](<#InfluxDBV2Handler.Initialize>)
+  - [func \(handler \*InfluxDBV2Handler\) InitializeWithConfig\(cfg InfluxDBV2Config\) error](<#InfluxDBV2Handler.InitializeWithConfig>)
+  - [func \(handler \*InfluxDBV2Handler\) Insert\(measurements MeasurementGroup\) error](<#InfluxDBV2Handler.Insert>)
+  - [func \(handler \*InfluxDBV2Handler\) InsertBatch\(batch \[\]MeasurementGroup\) error](<#InfluxDBV2Handler.InsertBatch>)
 - [type Measurement](<#Measurement>)
 - [type MeasurementGroup](<#MeasurementGroup>)
+- [type Precision](<#Precision>)
+  - [func ParsePrecision\(raw string\) \(Precision, error\)](<#ParsePrecision>)
+  - [func \(p Precision\) Duration\(\) \(time.Duration, error\)](<#Precision.Duration>)
 
 
 <a name="CreateQuery"></a>
@@ -28,6 +44,18 @@ func CreateQuery(measurements MeasurementGroup) string
 
 CreateQuery generates InfluxDB query for measurement group
 
+<a name="BatchHandler"></a>
+## type BatchHandler
+
+BatchHandler extends Handler with batch write support
+
+```go
+type BatchHandler interface {
+    Handler
+    Flush() error
+}
+```
+
 <a name="Handler"></a>
 ## type Handler
 
@@ -35,14 +63,24 @@ Handler is an interface for database access implementations
 
 ```go
 type Handler interface {
-    // Initialize sets up the database client
-    Initialize(host string, port int) error
-    // Insert sends the measurement data to the database
+    // Insert sends the measurement data to the database.
     Insert(measurements MeasurementGroup) error
-    // CreateQuery generates the database query for measurementGroup
+    // CreateQuery generates the database query for measurementGroup.
     CreateQuery(measurements MeasurementGroup) string
-    // Close closes the database client when done
+    // Close closes the database client when done.
     Close() error
+}
+```
+
+<a name="InfluxDBV1Config"></a>
+## type InfluxDBV1Config
+
+InfluxDBV1Config holds the fields needed for UDP writes.
+
+```go
+type InfluxDBV1Config struct {
+    Host string
+    Port int
 }
 ```
 
@@ -84,6 +122,15 @@ func (h *InfluxDBV1Handler) Initialize(host string, port int) error
 
 Initialize sets up the InfluxDB UDP connection
 
+<a name="InfluxDBV1Handler.InitializeWithConfig"></a>
+### func \(\*InfluxDBV1Handler\) InitializeWithConfig
+
+```go
+func (h *InfluxDBV1Handler) InitializeWithConfig(cfg InfluxDBV1Config) error
+```
+
+InitializeWithConfig sets up the InfluxDB UDP connection.
+
 <a name="InfluxDBV1Handler.Insert"></a>
 ### func \(\*InfluxDBV1Handler\) Insert
 
@@ -92,6 +139,106 @@ func (h *InfluxDBV1Handler) Insert(measurements MeasurementGroup) error
 ```
 
 Insert sends the measurement group data to InfluxDB using UDP
+
+<a name="InfluxDBV2Config"></a>
+## type InfluxDBV2Config
+
+InfluxDBV2Config holds the fields needed by the InfluxDB v2 client.
+
+```go
+type InfluxDBV2Config struct {
+    URL           string
+    Token         string
+    Org           string
+    Bucket        string
+    BatchSize     uint
+    FlushInterval uint
+    Precision     Precision
+}
+```
+
+<a name="InfluxDBV2Handler"></a>
+## type InfluxDBV2Handler
+
+InfluxDBV2Handler is a BatchHandler implementation for InfluxDB v1
+
+```go
+type InfluxDBV2Handler struct {
+    // contains filtered or unexported fields
+}
+```
+
+<a name="InfluxDBV2Handler.BlockingInsert"></a>
+### func \(\*InfluxDBV2Handler\) BlockingInsert
+
+```go
+func (handler *InfluxDBV2Handler) BlockingInsert(ctx context.Context, measurements MeasurementGroup) error
+```
+
+BlockingInsert writes a point using the blocking write API.
+
+<a name="InfluxDBV2Handler.Close"></a>
+### func \(\*InfluxDBV2Handler\) Close
+
+```go
+func (handler *InfluxDBV2Handler) Close() error
+```
+
+Close flushes pending writes and closes the client.
+
+<a name="InfluxDBV2Handler.CreateQuery"></a>
+### func \(\*InfluxDBV2Handler\) CreateQuery
+
+```go
+func (handler *InfluxDBV2Handler) CreateQuery(_ MeasurementGroup) string
+```
+
+CreateQuery generates InfluxDB line protocol for a MeasurementGroup. This is literally useless so just return nothing.
+
+<a name="InfluxDBV2Handler.Flush"></a>
+### func \(\*InfluxDBV2Handler\) Flush
+
+```go
+func (handler *InfluxDBV2Handler) Flush() error
+```
+
+Flush forces all buffered points to be sent immediately.
+
+<a name="InfluxDBV2Handler.Initialize"></a>
+### func \(\*InfluxDBV2Handler\) Initialize
+
+```go
+func (handler *InfluxDBV2Handler) Initialize(host string, port int) error
+```
+
+Initialize satisfies the Handler interface using host/port only. This is a wrapper around InitializeWithConfig that fills in the URL and leaves.
+
+<a name="InfluxDBV2Handler.InitializeWithConfig"></a>
+### func \(\*InfluxDBV2Handler\) InitializeWithConfig
+
+```go
+func (handler *InfluxDBV2Handler) InitializeWithConfig(cfg InfluxDBV2Config) error
+```
+
+InitializeWithConfig sets up the InfluxDB v2 client with full config.
+
+<a name="InfluxDBV2Handler.Insert"></a>
+### func \(\*InfluxDBV2Handler\) Insert
+
+```go
+func (handler *InfluxDBV2Handler) Insert(measurements MeasurementGroup) error
+```
+
+Insert writes a MeasurementGroup to InfluxDB v2 as a single point. The write is buffered and flushed based on batch size and flush interval.
+
+<a name="InfluxDBV2Handler.InsertBatch"></a>
+### func \(\*InfluxDBV2Handler\) InsertBatch
+
+```go
+func (handler *InfluxDBV2Handler) InsertBatch(batch []MeasurementGroup) error
+```
+
+InsertBatch writes multiple MeasurementGroups in one shot and flushes.
 
 <a name="Measurement"></a>
 ## type Measurement
@@ -117,5 +264,43 @@ type MeasurementGroup struct {
     Measurements []Measurement // List of measurements to be sent
 }
 ```
+
+<a name="Precision"></a>
+## type Precision
+
+Precision constrains write precision to values supported by InfluxDB.
+
+```go
+type Precision string
+```
+
+<a name="PrecisionNS"></a>
+
+```go
+const (
+    PrecisionNS Precision = "ns"
+    PrecisionUS Precision = "us"
+    PrecisionMS Precision = "ms"
+    PrecisionS  Precision = "s"
+)
+```
+
+<a name="ParsePrecision"></a>
+### func ParsePrecision
+
+```go
+func ParsePrecision(raw string) (Precision, error)
+```
+
+ParsePrecision normalizes and validates config precision values.
+
+<a name="Precision.Duration"></a>
+### func \(Precision\) Duration
+
+```go
+func (p Precision) Duration() (time.Duration, error)
+```
+
+Duration maps precision values to the influx client write precision option.
 
 Generated by [gomarkdoc](<https://github.com/princjef/gomarkdoc>)
